@@ -1,0 +1,17 @@
+% Method 2 (skill.md canonical) · 수직 변 오른쪽 · bend=30, font=\small
+% C→A 진행 방향 (북쪽) bend right = 오른쪽
+% D7 §3.1 진리표 행 #1 (수직 ↑, 외측 east = bend left) — 주의: 여기서 C→A는 남동→북서 대각이라 bend right 유지
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 5/0/C, 5/6/A}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawPoints[size=0](A,B,C)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \draw[dashed] (C) to[bend right=30]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$6$} (A);
+\end{tikzpicture}
+\end{document}

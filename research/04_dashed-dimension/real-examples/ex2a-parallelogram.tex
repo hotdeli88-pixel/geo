@@ -1,0 +1,49 @@
+% ex2a · 2.md 두 번째 문단(평행사변형) 개선판
+% 평행사변형 ABCD, M=중점(BC), N=중점(CD), P=교점(AM,BD), BP=4, MN=?
+% AXIS D 적용: Pattern D6 (경사 치수선) + 동치 마크 2계층 + fill=white 내부 라벨
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의 (반시계 A좌상 → B좌하 → C우하 → D우상) ===
+  \tkzDefPoints{1/4/A, 0/0/B, 6/0/C, 7/4/D}
+  \tkzDefMidPoint(B,C) \tkzGetPoint{M}
+  \tkzDefMidPoint(C,D) \tkzGetPoint{N}
+  \tkzInterLL(A,M)(B,D) \tkzGetPoint{P}
+
+  % === 보조선 (대각선과 중선 dashed) ===
+  \tkzDrawSegment[dashed, thin](A,M)
+  \tkzDrawSegment[dashed, thin](B,D)
+  \tkzDrawSegment(M,N)
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C,D)
+
+  % === 동치 마크 (M, N이 중점) ===
+  \tkzMarkSegments[mark=|, size=3pt](B,M M,C)
+  \tkzMarkSegments[mark=||, size=3pt](C,N N,D)
+
+  % === Pattern D6 · 경사 변 BP=4 치수선 (경사, 외측 왼쪽) ===
+  \coordinate (dB) at ($(B)!0.4cm!90:(P)$);
+  \coordinate (dP) at ($(P)!0.4cm!-90:(B)$);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[dashed, thin] (P) -- (dP);
+  \draw[thin] (dB) to[bend left=20]
+    node[midway, left=2pt, font=\small] {$4$} (dP);
+
+  % === Method 1 (skill.md canonical) · 내부 선분 MN의 미지수 라벨 (fill=white) ===
+  \tkzLabelSegment[midway, fill=white, inner sep=2pt, font=\small](M,N){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,M,N,P)
+
+  % === 라벨 (8방위 규칙) ===
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[below](M){$\mathrm{M}$}
+  \tkzLabelPoint[right](N){$\mathrm{N}$}
+  \tkzLabelPoint[above left](P){$\mathrm{P}$}
+\end{tikzpicture}
+\end{document}

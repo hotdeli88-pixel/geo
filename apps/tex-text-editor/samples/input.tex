@@ -1,0 +1,15 @@
+\documentclass[border=12pt]{standalone}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+  \draw[thick] (0,0) rectangle (5,3);
+  \draw[thick] (0,0) -- (5,3);
+  \draw[thick] (0,3) -- (5,0);
+  \node[anchor=south west] at (0,3) {$\mathrm{A}$};
+  \node[anchor=south east] at (5,3) {$\mathrm{B}$};
+  \node[anchor=north east] at (5,0) {$\mathrm{C}$};
+  \node[anchor=north west] at (0,0) {$\mathrm{D}$};
+  \node[anchor=south] at (2.5,1.5) {$x$};
+\end{tikzpicture}
+\end{document}

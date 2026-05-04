@@ -1,0 +1,381 @@
+:root {
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #f3f5f8;
+  --panel: #ffffff;
+  --panel-soft: #f8fafc;
+  --border: #d8dee8;
+  --ink: #151a24;
+  --muted: #667085;
+  --accent: #2563eb;
+  --accent-strong: #174bb8;
+  --danger: #a33a12;
+  --shadow: 0 14px 36px rgba(15, 23, 42, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #b9c3d3;
+  background: var(--panel);
+  border-radius: 7px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+button.primary:hover {
+  background: var(--accent-strong);
+}
+
+button.active {
+  border-color: var(--accent);
+  background: #e9f0ff;
+  color: var(--accent-strong);
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(240px, auto) minmax(360px, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brandMark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.fileControls,
+.actionControls {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  min-width: 0;
+}
+
+.actionControls {
+  justify-content: end;
+}
+
+.inlineLabel {
+  display: grid;
+  gap: 4px;
+  min-width: 160px;
+  color: #4b5565;
+  font-size: 12px;
+}
+
+.pathLabel {
+  flex: 1;
+}
+
+#pathInput,
+select {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: #ffffff;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  min-height: calc(100vh - 68px);
+}
+
+.stagePanel {
+  min-width: 0;
+  border-right: 1px solid var(--border);
+  background: #edf1f6;
+}
+
+.workflow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  overflow-x: auto;
+}
+
+.step {
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--panel-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.step.active {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: #e9f0ff;
+}
+
+.status {
+  min-height: 34px;
+  padding: 9px 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  font-size: 13px;
+}
+
+.stageShell {
+  overflow: auto;
+  height: calc(100vh - 138px);
+  padding: 28px;
+}
+
+.stage {
+  position: relative;
+  display: inline-block;
+  min-width: 440px;
+  min-height: 320px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.emptyState {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 32px;
+  color: var(--muted);
+  text-align: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff,
+    #ffffff 12px,
+    #f8fafc 12px,
+    #f8fafc 24px
+  );
+}
+
+.emptyState strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.emptyState.hidden {
+  display: none;
+}
+
+#backgroundImage {
+  display: block;
+  max-width: none;
+  user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.textNode {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  cursor: move;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: #111111;
+  user-select: none;
+  touch-action: none;
+  overflow: visible;
+}
+
+.textNode:hover {
+  border-color: #7aa7ff;
+}
+
+.textNode.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.textNode.dragging {
+  border-color: var(--accent);
+  cursor: grabbing;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.textNode.unmatched {
+  border-style: dashed;
+  color: var(--danger);
+}
+
+.textBitmap {
+  display: block;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.textFallback {
+  display: inline-block;
+  padding: 0 1px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #111111;
+  font-family: "Times New Roman", "Cambria Math", serif;
+  font-style: italic;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.inspector {
+  overflow: auto;
+  height: calc(100vh - 68px);
+  padding: 14px;
+  background: #f7f9fc;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--panel);
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  color: #344054;
+  font-size: 12px;
+}
+
+textarea,
+input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px;
+  background: #ffffff;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.buttonRow {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.meta {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.finalImage {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.sourceOutput {
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .actionControls {
+    justify-content: start;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .inspector {
+    height: auto;
+  }
+}

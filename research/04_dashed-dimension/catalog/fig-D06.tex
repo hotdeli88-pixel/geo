@@ -1,0 +1,20 @@
+% Pattern D6 · 경사 변 오프셋 호
+% 법선 외측 (B→P 방향 왼쪽) bend left=20
+% D7 경사 변 법선 외측 규칙
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 3/2/P}
+  \tkzDrawSegment(B,P)
+  \tkzDrawPoints[size=0](B,P)
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[above right](P){$\mathrm{P}$}
+  \coordinate (dB) at ($(B)!0.4cm!90:(P)$);
+  \coordinate (dP) at ($(P)!0.4cm!-90:(B)$);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[dashed, thin] (P) -- (dP);
+  \draw[thin] (dB) to[bend left=20]
+    node[midway, left=2pt, font=\small] {$4$} (dP);
+\end{tikzpicture}
+\end{document}

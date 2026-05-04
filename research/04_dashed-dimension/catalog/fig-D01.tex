@@ -1,0 +1,18 @@
+% Method 2 (skill.md canonical) · 점선 호 표준 (baseline) · bend=30, font=\small
+% 수평 변 BC=8cm, 라벨 하단 fill=white
+% D2 §2 기본 곡률, D4 Mode A
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 8/0/C}
+  \tkzDefTriangle[two angles=54 and 54](B,C) \tkzGetPoint{A}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawPoints[size=0](A,B,C)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \draw[dashed] (B) to[bend right=30]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$8$} (C);
+\end{tikzpicture}
+\end{document}

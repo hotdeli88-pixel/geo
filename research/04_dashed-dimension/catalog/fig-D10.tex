@@ -1,0 +1,29 @@
+% Pattern D10 · Arc (원호) 길이 + 방사상 라벨
+% 부채꼴 O, 반지름 3cm, 60도 중심각, 호 길이 ℓ
+% D6 §1, §2 결합 (반지름 + 호 + 중심각)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoint(0,0){O}
+  \tkzDefPoint(3,0){A}
+  \tkzDefPoint(1.5,2.598){B}
+  \tkzDrawSegments(O,A O,B)
+  \tkzDrawArc(O,A)(B)
+  % 외측 점선 호 (ℓ=rθ 표시): A, B를 1.2배 homothety로 외측 이동
+  \tkzDefPointBy[homothety=center O ratio 1.2](A) \tkzGetPoint{A'}
+  \tkzDefPointBy[homothety=center O ratio 1.2](B) \tkzGetPoint{B'}
+  \tkzDrawArc[dashed, thin](O,A')(B')
+  \tkzDrawPoints[size=0](O,A,B)
+  \tkzLabelPoint[below left](O){$\mathrm{O}$}
+  \tkzLabelPoint[right](A){$\mathrm{A}$}
+  \tkzLabelPoint[above](B){$\mathrm{B}$}
+  % 반지름 라벨
+  \tkzLabelSegment[midway, below, font=\small](O,A){$r$}
+  % 호 라벨 (외측 점선 호 바깥쪽)
+  \node at ($(O) + (30:3.9cm)$) [font=\small] {$\ell$};
+  % 중심각
+  \tkzMarkAngle[size=0.7](A,O,B)
+  \tkzLabelAngle[pos=1.0](A,O,B){$\theta$}
+\end{tikzpicture}
+\end{document}

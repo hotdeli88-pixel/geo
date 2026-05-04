@@ -1,0 +1,48 @@
+\documentclass[border=15pt]{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=0.9]
+  % === 점 정의 ===
+  \tkzDefPoints{0/0/B, 6/0/C}
+  \tkzDefTriangle[two angles=45 and 75](B,C) \tkzGetPoint{A}
+
+  % === 계산 ===
+  \tkzDefTriangleCenter[circum](A,B,C) \tkzGetPoint{O}
+  \tkzDefCircle[circum](A,B,C) \tkzGetPoints{O}{o}
+  \tkzDefPointBy[projection=onto A--C](B) \tkzGetPoint{D}
+  \tkzDefPointBy[projection=onto A--B](C) \tkzGetPoint{E}
+  \tkzInterLL(B,D)(C,E) \tkzGetPoint{F}
+
+  % === 그리기 ===
+  \tkzDrawCircle[thin](O,o)
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegments(B,D C,E)
+  \tkzDrawSegment[dashed](O,F)
+
+  % === 마킹 ===
+  \tkzMarkRightAngle[size=0.25](B,D,A)
+  \tkzMarkRightAngle[size=0.25](C,E,A)
+  \tkzMarkAngle[size=0.8](B,A,C)
+  \tkzLabelAngle[pos=0.55](B,A,C){$60^\circ$}
+
+  % === 점 표시 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E,F)
+  \tkzDrawPoints[size=2](O)  % 원의 중심은 항상 점으로 표시
+
+  % === 라벨링 ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[above left](E){$\mathrm{E}$}
+  \tkzLabelPoint[right](F){$\mathrm{F}$}
+  \tkzLabelPoint[below left](O){$\mathrm{O}$}
+
+  % === 치수선 ===
+  % BC = 6 (점선 호 치수선, 한국 교과서 스타일)
+  \draw[dashed] (B) to[bend right=30]
+    node[midway, fill=white, inner sep=2pt, font=\Large] {$6$} (C);
+  % OF = √3 (내부 선분, 인라인 라벨)
+  \tkzLabelSegment[fill=white,inner sep=2pt](O,F){$\sqrt{3}$}
+\end{tikzpicture}
+\end{document}

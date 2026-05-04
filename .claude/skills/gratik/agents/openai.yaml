@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gratik"
+  short_description: "Accurate non-obscuring Korean exam-style PGFplots graphs."
+  default_prompt: "Use $gratik to create an accurate Korean textbook-style coordinate plane with PGFplots, drawing functions over the maximal visible range and keeping text from covering graph elements."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,48 @@
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의 (A좌상 → B좌하 → C우하 → D우상, 반시계) ===
+  \tkzDefPoints{1/4/A, 0/0/B, 6/0/C, 7/4/D}
+
+  % === 계산 ===
+  \tkzDefMidPoint(B,C) \tkzGetPoint{M}
+  \tkzDefMidPoint(C,D) \tkzGetPoint{N}
+  \tkzInterLL(A,M)(B,D) \tkzGetPoint{P}
+
+  % === 보조선 ===
+  \tkzDrawSegment[dashed](A,M)
+  \tkzDrawSegment[dashed](B,D)
+  \tkzDrawSegment(M,N)
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C,D)
+
+  % === 마킹 ===
+  \tkzMarkSegments[mark=|](B,M M,C)
+  \tkzMarkSegments[mark=||](C,N N,D)
+
+  % === 곡선형 치수선: BP = 4 ===
+  \coordinate (dB) at ($(B)!0.4cm!90:(P)$);
+  \coordinate (dP) at ($(P)!0.4cm!-90:(B)$);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[dashed, thin] (P) -- (dP);
+  \draw[thin] (dB) to[bend left=20] node[midway, left, font=\small] {$4$} (dP);
+
+  % === MN = x (내부 선분이므로 직접 라벨) ===
+  \tkzLabelSegment[below right](M,N){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,M,N,P)
+
+  % === 라벨 ===
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[below](M){$\mathrm{M}$}
+  \tkzLabelPoint[right](N){$\mathrm{N}$}
+  \tkzLabelPoint[above left](P){$\mathrm{P}$}
+\end{tikzpicture}
+\end{document}

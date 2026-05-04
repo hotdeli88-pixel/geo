@@ -1,0 +1,21 @@
+% Dotted extension 패턴 (dash pattern 명시)
+% dash pattern=on 1pt off 1pt로 세밀한 점선 extension
+% D1 §4 dotted 대체 + 사용자 정의 dash pattern
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/A, 4/0/B}
+  \tkzDrawSegment(A,B)
+  \tkzDrawPoints[size=0](A,B)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[above right](B){$\mathrm{B}$}
+  \coordinate (dA) at ($(A)!0.5cm!-90:(B)$);
+  \coordinate (dB) at ($(B)!0.5cm!90:(A)$);
+  % dash pattern 명시: on 1pt off 1pt (dotted보다 촘촘)
+  \draw[dash pattern=on 1pt off 1pt, thin] (A) -- (dA);
+  \draw[dash pattern=on 1pt off 1pt, thin] (B) -- (dB);
+  \draw[thin] (dA) to[bend right=25]
+    node[midway, below=2pt, font=\small] {$4$} (dB);
+\end{tikzpicture}
+\end{document}

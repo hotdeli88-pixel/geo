@@ -1,0 +1,22 @@
+% Pattern D9 · 짧은 내부 변 + 외부 leader 라벨
+% 변 길이 ≤1cm (PQ=0.8) → 외부로 끌어낸 직선 리더
+% D3 Leader Line 규격
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/P, 0.8/0/Q, 0/2/R, 0.8/2/S}
+  \tkzDrawPolygon(P,Q,S,R)
+  \tkzDrawPoints[size=0](P,Q,R,S)
+  \tkzLabelPoint[below left](P){$\mathrm{P}$}
+  \tkzLabelPoint[below right](Q){$\mathrm{Q}$}
+  \tkzLabelPoint[above right](S){$\mathrm{S}$}
+  \tkzLabelPoint[above left](R){$\mathrm{R}$}
+  % PQ=0.8 → 외부 리더 라벨
+  \coordinate (mid) at ($(P)!0.5!(Q)$);
+  \coordinate (ext) at ($(mid) + (-90:1.2)$);
+  \draw[thin, -{Stealth[length=3pt]}] (ext) -- (mid);
+  \node[below=1pt, font=\footnotesize] at (ext) {$0.8$};
+\end{tikzpicture}
+\end{document}

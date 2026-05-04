@@ -1,0 +1,41 @@
+% ex1 · 1.md 개선판
+% 이등변삼각형 ABC (AB=AC, ∠BAC=40°), D on AB, E on AC, CD=BC=CE, ∠DEC=?
+% AXIS D 적용: 3계층 동치 마크 (|, ||, |||) · 각 마크 (s) · 본각 라벨 offset
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의: ∠BAC=40° 이등변 ===
+  \tkzDefPoints{0/0/B, 6/0/C}
+  \tkzDefTriangle[two angles=70 and 70](B,C) \tkzGetPoint{A}
+  % D: AB 위에 CD=BC (원 C,B ∩ AB), near A
+  \tkzInterLC[near](A,B)(C,B) \tkzGetPoints{D}{D'}
+  % E: AC 위에 CE=BC (원 C,B ∩ AC), near A
+  \tkzInterLC[near](A,C)(C,B) \tkzGetPoints{E}{E'}
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegments(D,C D,E E,C)
+
+  % === 동치 마크 (변 동치, size=3pt 고정) ===
+  \tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+  \tkzMarkSegments[mark=||, size=3pt](C,D C,B C,E)
+
+  % === 각 마크 (각 동치 - 꼭짓각) ===
+  \tkzMarkAngle[size=1.0](B,A,C)
+  \tkzLabelAngle[pos=1.4](B,A,C){$40^\circ$}
+  % 미지수 ∠DEC
+  \tkzMarkAngle[size=0.6](D,E,C)
+  \tkzLabelAngle[pos=1.4](D,E,C){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E)
+
+  % === 라벨 배치 (B: 라벨 외측 규칙) ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above left](D){$\mathrm{D}$}
+  \tkzLabelPoint[right=4pt](E){$\mathrm{E}$}
+\end{tikzpicture}
+\end{document}

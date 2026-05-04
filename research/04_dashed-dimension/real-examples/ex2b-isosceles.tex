@@ -1,0 +1,41 @@
+% ex2b · 2.md 첫 번째 문단(이등변) 개선판
+% 이등변 ABC (AB=AC), 변 BC 위에 BD=CD인 점 D (즉 D는 BC 중점), ∠B=54°, ∠CAD=?
+% AXIS D 적용: 동치 마크 2계층 (|,||) · ∠B 각 마크 + 라벨 + Method 1 내부 AD
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의: ∠B=54° 이등변 (AB=AC → ∠C=54°, ∠A=72°) ===
+  % 밑변 BC를 수평, 꼭짓점 A는 위쪽
+  \tkzDefPoints{0/0/B, 6/0/C}
+  \tkzDefTriangle[two angles=54 and 54](B,C) \tkzGetPoint{A}
+  \tkzDefMidPoint(B,C) \tkzGetPoint{D}
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegment[dashed, thin](A,D)    % 보조선 AD (중선/대칭축)
+
+  % === 동치 마크 ===
+  % |: AB=AC (이등변 등변)
+  \tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+  % ||: BD=CD (D가 BC 중점)
+  \tkzMarkSegments[mark=||, size=3pt](B,D D,C)
+
+  % === 각 마크 ===
+  % ∠B=54° 주어진 값
+  \tkzMarkAngle[size=0.9](A,B,C)
+  \tkzLabelAngle[pos=1.2](A,B,C){$54^\circ$}
+  % ∠CAD 미지수 x (D→A 좌측에서 AC 방향)
+  \tkzMarkAngle[size=0.7](D,A,C)
+  \tkzLabelAngle[pos=1.1](D,A,C){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D)
+
+  % === 라벨 (외측 방위, upright) ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[below](D){$\mathrm{D}$}
+\end{tikzpicture}
+\end{document}

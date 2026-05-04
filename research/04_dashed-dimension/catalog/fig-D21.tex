@@ -1,0 +1,22 @@
+% Pattern D5 (variant) · 수직 왼쪽 변 외측 오프셋 호
+% 왼쪽 외측 방향: A→B (남쪽 진행) + 왼쪽 법선 offset
+% D7 §3.1 진리표 #4 (수직 ↓, 외측 west = bend left)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 0/5/A, 4/0/C}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawPoints[size=0](A,B,C)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  % AB 왼쪽 외측 오프셋 호 (A→B 방향 기준 오른쪽 법선 = 왼쪽 외측)
+  \coordinate (dA) at ($(A)!0.5cm!90:(B)$);
+  \coordinate (dB) at ($(B)!0.5cm!-90:(A)$);
+  \draw[dashed, thin] (A) -- (dA);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[thin] (dA) to[bend right=20]
+    node[midway, left=2pt, font=\small] {$5$} (dB);
+\end{tikzpicture}
+\end{document}

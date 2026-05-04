@@ -1,0 +1,26 @@
+% § F 마크-점 충돌 검출 테스트 (BAD: 의도적 충돌)
+% 사다리꼴 EF 변에 G 중점이 있는데, 마크가 모두 pos=0.5(기본)
+% verify-overlap.py 가 mark_collision 검출해야 함
+\documentclass[border=10pt]{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 10/0/C, 3/4/A, 8/4/D}
+  \tkzDefMidPoint(A,B) \tkzGetPoint{E}
+  \tkzDefMidPoint(D,C) \tkzGetPoint{F}
+  \tkzDefMidPoint(E,F) \tkzGetPoint{G}     % G 는 EF의 pos=0.5 obstacle
+  \tkzDrawPolygon[thick](A,B,C,D)
+  \tkzDrawSegment(E,F)
+  % 의도적 충돌: 두 마크 모두 기본 pos=0.5 → G와 겹침
+  \tkzMarkSegment[mark=|, size=3pt](E,F)
+  \tkzMarkSegment[mark=>, size=3pt](E,F)
+  \tkzDrawPoints[size=0](A,B,C,D,E,F,G)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above](D){$\mathrm{D}$}
+  \tkzLabelPoint[left](E){$\mathrm{E}$}
+  \tkzLabelPoint[right](F){$\mathrm{F}$}
+  \tkzLabelPoint[above](G){$\mathrm{G}$}
+\end{tikzpicture}
+\end{document}

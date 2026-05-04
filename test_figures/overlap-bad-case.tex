@@ -1,0 +1,16 @@
+% 의도적 충돌 테스트: dim 라벨 "8" 이 변 BC 위에 직접 올라감 (fill=white 없음)
+% verify-overlap.py 가 이를 dim_overlap 으로 잡아야 함.
+\documentclass[border=10pt]{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 8/0/C, 4/5/A}
+  \tkzDrawPolygon[thick](A,B,C)
+  % "8" 라벨이 BC 변 정중앙에 올라감 (fill 없음 = 변과 겹침)
+  \node at ($(B)!0.5!(C)$) {$8$};
+  \tkzDrawPoints[size=0](A,B,C)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+\end{tikzpicture}
+\end{document}

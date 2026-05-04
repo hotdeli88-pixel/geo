@@ -1,0 +1,20 @@
+% Method 3 · 오프셋 실선 호 + dashed extension (수평 아래)
+% extension 0.4cm, bend=20, font=\small
+% D1+D2+D4 조합 표준
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/A, 5/0/B}
+  \tkzDrawSegment(A,B)
+  \tkzDrawPoints[size=0](A,B)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[above right](B){$\mathrm{B}$}
+  \coordinate (dA) at ($(A)!0.4cm!-90:(B)$);
+  \coordinate (dB) at ($(B)!0.4cm!90:(A)$);
+  \draw[dashed, thin] (A) -- (dA);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[thin] (dA) to[bend right=20]
+    node[midway, below=2pt, font=\small] {$5$} (dB);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+% 높이 dashed 보조선 + 수직 마크 + 높이 라벨
+% D6 §8 수직 높이 표기
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 6/0/C, 3/4/A}
+  \tkzDefPointBy[projection=onto B--C](A) \tkzGetPoint{H}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegment[dashed, thin](A,H)
+  \tkzMarkRightAngle[size=0.3](A,H,B)
+  \tkzDrawPoints[size=0](A,B,C,H)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[below](H){$\mathrm{H}$}
+  \tkzLabelSegment[midway, right=2pt, font=\small](A,H){$h$}
+\end{tikzpicture}
+\end{document}

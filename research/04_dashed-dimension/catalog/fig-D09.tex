@@ -1,0 +1,20 @@
+% Pattern D9 · Leader (짧은 변 + 긴 라벨)
+% 길이 0.8cm 변, 라벨 "x+3"을 외부 L자 leader로
+% D3 Leader Line 규격
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/P, 0.8/0/Q}
+  \tkzDrawSegment(P,Q)
+  \tkzDrawPoints[size=0](P,Q)
+  \tkzLabelPoint[above](P){$\mathrm{P}$}
+  \tkzLabelPoint[above](Q){$\mathrm{Q}$}
+  % L자 leader: 중점 M에서 수평으로 1.2cm, 그 후 라벨
+  \coordinate (M) at ($(P)!0.5!(Q)$);
+  \coordinate (L1) at ($(M)+(0,-0.5cm)$);
+  \coordinate (L2) at ($(L1)+(1.2cm,0)$);
+  \draw[thin] (M) -- (L1) -- (L2)
+    node[right, font=\footnotesize] {$x+3$};
+\end{tikzpicture}
+\end{document}

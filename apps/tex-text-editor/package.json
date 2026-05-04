@@ -1,0 +1,14 @@
+{
+  "name": "tex-text-editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HTML editor for moving and inserting TeX/TikZ text labels while keeping the TeX source linked to rendered images.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,50 @@
+% solid-01.tex — 정육면체 with vertex labels A-H
+% Compile: pdflatex solid-01.tex
+\documentclass[border=15pt]{standalone}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+
+\tdplotsetmaincoords{70}{110}
+
+\begin{document}
+\begin{tikzpicture}[tdplot_main_coords, scale=2]
+
+  % 꼭짓점 정의 (한 변 길이 = 2)
+  \coordinate (A) at (0,0,0);    % 바닥 앞왼 (숨은 꼭짓점)
+  \coordinate (B) at (2,0,0);    % 바닥 앞오
+  \coordinate (C) at (2,2,0);    % 바닥 뒤오
+  \coordinate (D) at (0,2,0);    % 바닥 뒤왼
+  \coordinate (E) at (0,0,2);    % 천장 앞왼
+  \coordinate (F) at (2,0,2);    % 천장 앞오
+  \coordinate (G) at (2,2,2);    % 천장 뒤오
+  \coordinate (H) at (0,2,2);    % 천장 뒤왼
+
+  % === 1. 숨은 엣지 (A에서 나가는 3개) ===
+  \draw[thin, densely dashed]
+    (A) -- (B)
+    (A) -- (D)
+    (A) -- (E);
+
+  % === 2. 보이는 엣지 ===
+  \draw[thick]
+    % 바닥 (A 제외)
+    (B) -- (C) -- (D)
+    % 천장
+    (E) -- (F) -- (G) -- (H) -- cycle
+    % 수직 기둥 (A 제외)
+    (B) -- (F)
+    (C) -- (G)
+    (D) -- (H);
+
+  % === 3. 꼭짓점 라벨 ===
+  \node[anchor=north east, font=\small] at (A) {$\mathrm{A}$};
+  \node[anchor=north,      font=\small] at (B) {$\mathrm{B}$};
+  \node[anchor=north west, font=\small] at (C) {$\mathrm{C}$};
+  \node[anchor=north west, font=\small] at (D) {$\mathrm{D}$};
+  \node[anchor=south east, font=\small] at (E) {$\mathrm{E}$};
+  \node[anchor=south,      font=\small] at (F) {$\mathrm{F}$};
+  \node[anchor=south west, font=\small] at (G) {$\mathrm{G}$};
+  \node[anchor=south east, font=\small] at (H) {$\mathrm{H}$};
+
+\end{tikzpicture}
+\end{document}

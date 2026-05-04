@@ -1,0 +1,19 @@
+% 긴 수식 라벨 (분수+근호 $\frac{3}{2}\sqrt{2}$)
+% 라벨 폭 확장으로 bend=20 (곡률 감소), inner sep 증가
+% D4 §3 긴 라벨 곡률 완화
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 6/0/C}
+  \tkzDefTriangle[two angles=50 and 70](B,C) \tkzGetPoint{A}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawPoints[size=0](A,B,C)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  % 긴 수식 라벨: bend 완만, inner sep 넓게
+  \draw[dashed] (B) to[bend right=20]
+    node[midway, fill=white, inner sep=3pt, font=\small] {$\frac{3}{2}\sqrt{2}$} (C);
+\end{tikzpicture}
+\end{document}

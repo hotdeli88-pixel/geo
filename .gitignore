@@ -1,0 +1,17 @@
+.claude/settings.local.json
+.codex/
+.agents/
+research/.codex-*
+
+apps/tex-text-editor/output/
+
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv
+
+__pycache__/
+*.pyc

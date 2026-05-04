@@ -1,0 +1,51 @@
+\documentclass[border=15pt]{standalone}
+\usepackage{tkz-euclide}
+\usepackage{kotex}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.85]
+  % === 점 정의 (정육면체 ABCD-EFGH, 한 모서리의 길이 4) ===
+  % 윗면 ABCD: A,B 앞쪽 / D,C 뒤쪽
+  % 아랫면 EFGH: E,F 앞쪽 / H,G 뒤쪽
+  \tkzDefPoint(0,4){A}
+  \tkzDefPoint(4,4){B}
+  \tkzDefPoint(5.732,5){C}
+  \tkzDefPoint(1.732,5){D}
+  \tkzDefPoint(0,0){E}
+  \tkzDefPoint(4,0){F}
+  \tkzDefPoint(5.732,1){G}
+  \tkzDefPoint(1.732,1){H}
+
+  % === 계산 ===
+  \tkzDefMidPoint(A,D) \tkzGetPoint{M}
+
+  % === 그리기 ===
+  % 숨겨진 모서리 (점선)
+  \tkzDrawSegments[densely dashed](E,H H,G H,D)
+
+  % 보이는 모서리 (실선)
+  \tkzDrawSegments(A,B B,C C,D D,A)
+  \tkzDrawSegments(E,F F,G)
+  \tkzDrawSegments(A,E B,F C,G)
+
+  % 삼각형 MEG (강조 - 파란색)
+  \tkzDrawSegments[thick,blue](M,E M,G)
+  \tkzDrawSegment[thick,blue,densely dashed](E,G)
+
+  % === 마킹 ===
+  \tkzMarkSegments[mark=|](A,M M,D)
+
+  % === 라벨링 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E,F,G,H)
+  \tkzDrawPoint[size=2.5,fill=blue,color=blue](M)
+  \tkzLabelPoint[left](A){$\mathrm{A}$}
+  \tkzLabelPoint[right](B){$\mathrm{B}$}
+  \tkzLabelPoint[above right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above](D){$\mathrm{D}$}
+  \tkzLabelPoint[below left](E){$\mathrm{E}$}
+  \tkzLabelPoint[below right](F){$\mathrm{F}$}
+  \tkzLabelPoint[right](G){$\mathrm{G}$}
+  \tkzLabelPoint[above left](H){$\mathrm{H}$}
+  \tkzLabelPoint[above left](M){$\mathrm{M}$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,74 @@
+% PLAN §4 검증용: 레퍼런스 이미지 재현 (사다리꼴 ABCD + 내부점 E,F,G,H + 점선 호 외곽 길이 라벨)
+% 적용 양식: 단일 권장 템플릿 (Method 2: dashed arc + fill=white midway label)
+% 외곽 라벨 4개: AD="4"(위), AB="6"(좌), EB="3"(좌하), BC="10"(아래)
+\documentclass[border=15pt]{standalone}
+\usepackage{tkz-euclide}
+\usetikzlibrary{decorations.markings}
+\begin{document}
+\begin{tikzpicture}[scale=0.85]
+
+  % === 점 정의 ===
+  % 사다리꼴 ABCD (반시계: A 좌상, B 좌하, C 우하, D 우상)
+  % AD = 4 (위 짧은 변), BC = 10 (아래 긴 변), 높이 5
+  \tkzDefPoints{0/0/B, 10/0/C, 2/5/A, 6/5/D}
+  % 내부점: E = AB 중점, F = DC 중점
+  \tkzDefMidPoint(A,B) \tkzGetPoint{E}
+  \tkzDefMidPoint(D,C) \tkzGetPoint{F}
+  % G = EF 중점 (중간 평행선의 가운데)
+  \tkzDefMidPoint(E,F) \tkzGetPoint{G}
+  % H = BC 중점 (아래변의 가운데, 수직 보조선의 발)
+  \tkzDefMidPoint(B,C) \tkzGetPoint{H}
+
+  % === 화살표 마커 (평행 표시) ===
+  \tikzset{midarrow/.style={postaction=decorate,
+    decoration={markings, mark=at position 0.5 with {\arrow{>}}}}}
+  \tikzset{doublearrow/.style={postaction=decorate,
+    decoration={markings, mark=at position 0.5 with {\arrow{>>}}}}}
+
+  % === 주 도형 ===
+  \tkzDrawPolygon[thick](A,B,C,D)
+  \draw[thick] (E) -- (F);
+  % 평행 변에 단일 화살표 (AD ∥ EF ∥ BC)
+  \draw[thick, midarrow] (A) -- (D);
+  \draw[thick, midarrow] (E) -- (F);
+  \draw[thick, midarrow] (B) -- (C);
+  % 평행 변 측면(AB ∥ DC)에 이중 화살표
+  \draw[thick, doublearrow] (A) -- (B);
+  \draw[thick, doublearrow] (D) -- (C);
+  % 내부 보조선 (A→H, D→H)
+  \draw[thick] (A) -- (H);
+  \draw[thick] (D) -- (H);
+
+  % === 외곽 변 길이 라벨 (단일 권장 템플릿: dashed arc + fill=white midway) ===
+  % AD = 4 (위 변, 외측 = 위, A→D 좌→우 → bend left)
+  \draw[dashed, thin] (A) to[bend left=22]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$4$} (D);
+
+  % AB = 6 (좌 사선 변, 외측 = 좌(서쪽). bend right 외측, bend 한 단계 증가로 E 라벨과 분리)
+  % §E 충돌 체크 #2 적용: 호 시작점을 0.05 안쪽으로 이동(점 라벨과의 시각 분리)
+  \draw[dashed, thin] ($(A)!0.05!(B)$) to[bend right=28]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$6$} ($(B)!0.05!(A)$);
+
+  % EB = 3 (좌하 사선 변, 외측 = 좌, bend right, bend 30°)
+  \draw[dashed, thin] (E) to[bend right=30]
+    node[midway, fill=white, inner sep=2pt, font=\footnotesize] {$3$} (B);
+
+  % BC = 10 (아래 변, 외측 = 아래, B→C 좌→우 → bend right)
+  \draw[dashed, thin] (B) to[bend right=14]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$10$} (C);
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E,F,G,H)
+
+  % === 점 라벨 (8방위 외측 배치) ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above](D){$\mathrm{D}$}
+  \tkzLabelPoint[left](E){$\mathrm{E}$}
+  \tkzLabelPoint[right](F){$\mathrm{F}$}
+  \tkzLabelPoint[above left](G){$\mathrm{G}$}
+  \tkzLabelPoint[below right](H){$\mathrm{H}$}
+
+\end{tikzpicture}
+\end{document}

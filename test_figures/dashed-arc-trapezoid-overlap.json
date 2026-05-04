@@ -1,0 +1,260 @@
+{
+  "tex": "C:\\Users\\sdm24\\OneDrive\\바탕 화면\\03_개발프로젝트\\tikz-skill\\test_figures\\dashed-arc-trapezoid.tex",
+  "pdf": "C:\\Users\\sdm24\\OneDrive\\바탕 화면\\03_개발프로젝트\\tikz-skill\\test_figures\\dashed-arc-trapezoid.pdf",
+  "png": "C:\\Users\\sdm24\\OneDrive\\바탕 화면\\03_개발프로젝트\\tikz-skill\\test_figures\\dashed-arc-trapezoid-overlap.png",
+  "page_pt": [
+    298.744,
+    188.718
+  ],
+  "dpi": 200,
+  "ring_px": 6,
+  "dark_threshold": 80,
+  "dim_threshold": 0.025,
+  "point_threshold": 0.2,
+  "labels_total": 12,
+  "dim_overlaps_count": 0,
+  "other_overlaps_count": 0,
+  "nears_count": 6,
+  "labels": [
+    {
+      "text": "A",
+      "type": "point",
+      "bbox_pt": [
+        73.29,
+        19.950956,
+        80.76195,
+        28.797744
+      ],
+      "bbox_px": [
+        204,
+        55,
+        224,
+        80
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0819,
+      "threshold": 0.2,
+      "severity": "near"
+    },
+    {
+      "text": "6",
+      "type": "dim",
+      "bbox_pt": [
+        35.705,
+        81.312318,
+        40.312833,
+        89.274482
+      ],
+      "bbox_px": [
+        99,
+        226,
+        112,
+        248
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0124,
+      "threshold": 0.025,
+      "severity": "near"
+    },
+    {
+      "text": "E",
+      "type": "point",
+      "bbox_pt": [
+        42.631,
+        87.110956,
+        49.411546,
+        95.957744
+      ],
+      "bbox_px": [
+        118,
+        242,
+        137,
+        267
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0551,
+      "threshold": 0.2,
+      "severity": "near"
+    },
+    {
+      "text": "4",
+      "type": "dim",
+      "bbox_pt": [
+        122.907,
+        16.492318,
+        127.514833,
+        24.454482
+      ],
+      "bbox_px": [
+        341,
+        46,
+        354,
+        68
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0,
+      "threshold": 0.025,
+      "severity": "ok"
+    },
+    {
+      "text": "D",
+      "type": "point",
+      "bbox_pt": [
+        169.59,
+        19.950956,
+        177.20043,
+        28.797744
+      ],
+      "bbox_px": [
+        471,
+        55,
+        492,
+        80
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0862,
+      "threshold": 0.2,
+      "severity": "near"
+    },
+    {
+      "text": "G",
+      "type": "point",
+      "bbox_pt": [
+        125.899,
+        80.192956,
+        133.716652,
+        89.039744
+      ],
+      "bbox_px": [
+        350,
+        223,
+        371,
+        247
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.1287,
+      "threshold": 0.2,
+      "severity": "near"
+    },
+    {
+      "text": "F",
+      "type": "point",
+      "bbox_pt": [
+        225.082,
+        87.110956,
+        231.585585,
+        95.957744
+      ],
+      "bbox_px": [
+        625,
+        242,
+        643,
+        267
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0652,
+      "threshold": 0.2,
+      "severity": "near"
+    },
+    {
+      "text": "3",
+      "type": "dim",
+      "bbox_pt": [
+        29.939,
+        114.238751,
+        34.173514,
+        121.316199
+      ],
+      "bbox_px": [
+        83,
+        317,
+        95,
+        337
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0019,
+      "threshold": 0.025,
+      "severity": "ok"
+    },
+    {
+      "text": "B",
+      "type": "point",
+      "bbox_pt": [
+        18.264,
+        154.259956,
+        25.32051,
+        163.106744
+      ],
+      "bbox_px": [
+        51,
+        428,
+        70,
+        453
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0,
+      "threshold": 0.2,
+      "severity": "ok"
+    },
+    {
+      "text": "H",
+      "type": "point",
+      "bbox_pt": [
+        152.811,
+        154.259956,
+        160.28295,
+        163.106744
+      ],
+      "bbox_px": [
+        424,
+        428,
+        445,
+        453
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0029,
+      "threshold": 0.2,
+      "severity": "ok"
+    },
+    {
+      "text": "10",
+      "type": "dim",
+      "bbox_pt": [
+        144.695,
+        164.559318,
+        153.910666,
+        172.521482
+      ],
+      "bbox_px": [
+        402,
+        457,
+        428,
+        479
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0,
+      "threshold": 0.025,
+      "severity": "ok"
+    },
+    {
+      "text": "C",
+      "type": "point",
+      "bbox_pt": [
+        273.285,
+        154.259956,
+        280.47999,
+        163.106744
+      ],
+      "bbox_px": [
+        759,
+        428,
+        779,
+        453
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0,
+      "threshold": 0.2,
+      "severity": "ok"
+    }
+  ]
+}

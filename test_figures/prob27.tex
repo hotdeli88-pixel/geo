@@ -1,0 +1,41 @@
+\documentclass[border=15pt]{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % === exam 프리셋 ===
+  \tkzSetUpLine[line width=0.5pt, color=black]
+  \tkzSetUpLabel[font=\small]
+  \tkzSetUpPoint[size=0]
+
+  % === 점 정의 (사면체 ABCD 투영 좌표) ===
+  % B(좌하), C(우하) 기저, A(좌상) 정점, D(우상-뒤) 정점
+  \tkzDefPoints{0/0/B, 6.5/0/C, 0.8/4.5/A, 6.2/3.2/D}
+  \tkzDefMidPoint(B,C) \tkzGetPoint{M}
+
+  % === 숨은 모서리 (BD — 면 ACD 뒤) ===
+  \tkzDrawSegment[densely dashed, line width=0.4pt](B,D)
+
+  % === 보조선 (정삼각형 AMD 내부선) ===
+  \tkzDrawSegments[dashed, line width=0.4pt](A,M D,M)
+
+  % === 주요 모서리 ===
+  \tkzDrawSegments(A,B A,C B,C A,D C,D)
+
+  % === 중점 마킹 ===
+  \tkzMarkSegments[mark=|](B,M M,C)
+
+  % === 길이 라벨 (수능: 숫자만, 단위 생략) ===
+  \tkzLabelSegment[left](A,B){$6$}
+  \tkzLabelSegment[above, pos=0.3, fill=white, inner sep=1pt](B,C){$4\sqrt{5}$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,M)
+
+  % === 꼭짓점 라벨 (8방위 규칙, upright) ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[below](M){$\mathrm{M}$}
+\end{tikzpicture}
+\end{document}

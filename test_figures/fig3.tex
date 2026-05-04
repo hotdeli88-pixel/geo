@@ -1,0 +1,52 @@
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의 (A좌상 → B좌하 → C우하 → D우상, 반시계) ===
+  \tkzDefPoints{1/4/A, 0/0/B, 7/0/C, 6/4/D}
+
+  % === 계산 ===
+  \tkzDefMidPoint(A,B) \tkzGetPoint{E}
+  \tkzDefMidPoint(C,D) \tkzGetPoint{F}
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C,D)
+  \tkzDrawSegment(E,F)
+
+  % === 마킹 ===
+  \tkzMarkSegments[mark=|](A,E E,B)
+  \tkzMarkSegments[mark=||](D,F F,C)
+  \tkzMarkSegment[mark=>>](A,D)
+  \tkzMarkSegment[mark=>>](E,F)
+  \tkzMarkSegment[mark=>>](B,C)
+
+  % === 곡선형 치수선: AD = 15 (위쪽) ===
+  \coordinate (dA) at ($(A)!0.4cm!90:(D)$);
+  \coordinate (dD) at ($(D)!0.4cm!-90:(A)$);
+  \draw[dashed, thin] (A) -- (dA);
+  \draw[dashed, thin] (D) -- (dD);
+  \draw[thin] (dA) to[bend left=20] node[midway, above, font=\small] {$15$} (dD);
+
+  % === 곡선형 치수선: BC = 21 (아래쪽) ===
+  \coordinate (dB) at ($(B)!0.4cm!-90:(C)$);
+  \coordinate (dC) at ($(C)!0.4cm!90:(B)$);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[dashed, thin] (C) -- (dC);
+  \draw[thin] (dB) to[bend right=20] node[midway, below, font=\small] {$21$} (dC);
+
+  % === EF = x (내부 선분이므로 직접 라벨) ===
+  \tkzLabelSegment[above](E,F){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E,F)
+
+  % === 라벨 ===
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[left](E){$\mathrm{E}$}
+  \tkzLabelPoint[right](F){$\mathrm{F}$}
+\end{tikzpicture}
+\end{document}

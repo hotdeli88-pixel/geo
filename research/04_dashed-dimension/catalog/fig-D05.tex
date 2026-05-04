@@ -1,0 +1,20 @@
+% Pattern D5 · 수직 변 오른쪽 오프셋 호 (Method 3의 수직 variant)
+% B→A (북쪽), bend left = 오른쪽 외측 (D7 §3.1 진리표 #1)
+% skill.md Method 3 canonical 유지, Pattern D5는 수직 전용 파생
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 0/6/A}
+  \tkzDrawSegment(B,A)
+  \tkzDrawPoints[size=0](A,B)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \coordinate (dB) at ($(B)!0.5cm!-90:(A)$);
+  \coordinate (dA) at ($(A)!0.5cm!90:(B)$);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[dashed, thin] (A) -- (dA);
+  \draw[thin] (dB) to[bend left=20]
+    node[midway, right=2pt, font=\small] {$6$} (dA);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+% Pattern D8 · 수평 변 3단 누적 스택 (위쪽)
+% BP=2, BQ=5, BC=9 (3계층 offset 0.4/0.9/1.4cm)
+% D7-direction-rules §5 다단 스택 + 위쪽 방향 (bend left)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 2/0/P, 5/0/Q, 9/0/C}
+  \tkzDrawSegment(B,C)
+  \tkzDrawPoints[size=0](B,P,Q,C)
+  \tkzLabelPoint[below](B){$\mathrm{B}$}
+  \tkzLabelPoint[below](P){$\mathrm{P}$}
+  \tkzLabelPoint[below](Q){$\mathrm{Q}$}
+  \tkzLabelPoint[below](C){$\mathrm{C}$}
+  % 1단: BP=2
+  \coordinate (d1B) at ($(B)!0.4cm!90:(P)$);
+  \coordinate (d1P) at ($(P)!0.4cm!-90:(B)$);
+  \draw[dashed, thin] (B) -- (d1B);
+  \draw[dashed, thin] (P) -- (d1P);
+  \draw[thin] (d1B) to[bend left=15]
+    node[midway, above=2pt, font=\footnotesize] {$2$} (d1P);
+  % 2단: BQ=5
+  \coordinate (d2B) at ($(B)!0.9cm!90:(Q)$);
+  \coordinate (d2Q) at ($(Q)!0.9cm!-90:(B)$);
+  \draw[dashed, thin] (B) -- (d2B);
+  \draw[dashed, thin] (Q) -- (d2Q);
+  \draw[thin] (d2B) to[bend left=12]
+    node[midway, above=2pt, font=\footnotesize] {$5$} (d2Q);
+  % 3단: BC=9
+  \coordinate (d3B) at ($(B)!1.4cm!90:(C)$);
+  \coordinate (d3C) at ($(C)!1.4cm!-90:(B)$);
+  \draw[dashed, thin] (B) -- (d3B);
+  \draw[dashed, thin] (C) -- (d3C);
+  \draw[thin] (d3B) to[bend left=10]
+    node[midway, above=2pt, font=\footnotesize] {$9$} (d3C);
+\end{tikzpicture}
+\end{document}

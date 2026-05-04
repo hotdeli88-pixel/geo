@@ -1,0 +1,44 @@
+% ex3 · 3.md 개선판
+% AB=AC 이등변 ∠A=20°, D on AB with BC=BD, E on AC with CD=CE, ∠DEC=?
+% AXIS D 적용: 3계층 동치 (|, ||, |||) + 각 마크 + 오프셋 라벨 규칙
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의: ∠A=20°인 좁은 이등변 (밑각 80°) ===
+  \tkzDefPoints{0/0/B, 5/0/C}
+  \tkzDefTriangle[two angles=80 and 80](B,C) \tkzGetPoint{A}
+
+  % === 계산 ===
+  % D: AB 위, BD=BC (원(B,C) ∩ 직선 AB), near A (AB의 A쪽)
+  \tkzInterLC[near](A,B)(B,C) \tkzGetPoints{D}{D'}
+  % E: AC 위, CE=CD (원(C,D) ∩ 직선 AC), near A
+  \tkzInterLC[near](A,C)(C,D) \tkzGetPoints{E}{E'}
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegments(C,D D,E)
+
+  % === 동치 마크 (3계층, size=3pt 고정) ===
+  \tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+  \tkzMarkSegments[mark=||, size=3pt](B,C B,D)
+  \tkzMarkSegments[mark=|||, size=3pt](C,D C,E)
+
+  % === 각 마크 + 라벨 (꼭지각 강조, pos=1.8) ===
+  \tkzMarkAngle[size=1.5](B,A,C)
+  \tkzLabelAngle[pos=2.0](B,A,C){$20^\circ$}
+  % 미지수 ∠DEC
+  \tkzMarkAngle[size=0.6](D,E,C)
+  \tkzLabelAngle[pos=1.1](D,E,C){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E)
+
+  % === 라벨 (D7 외측 방위 규칙) ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[left](D){$\mathrm{D}$}
+  \tkzLabelPoint[right](E){$\mathrm{E}$}
+\end{tikzpicture}
+\end{document}

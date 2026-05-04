@@ -1,0 +1,26 @@
+% 평행 마크 (mark=>) + 동치 마크 동시
+% 사다리꼴 AD // BC, AE=EB, DF=FC
+% D5 §1 평행 마크 변형 (mark=>>)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{1/4/A, 0/0/B, 7/0/C, 6/4/D}
+  \tkzDefMidPoint(A,B) \tkzGetPoint{E}
+  \tkzDefMidPoint(C,D) \tkzGetPoint{F}
+  \tkzDrawPolygon(A,B,C,D)
+  \tkzDrawSegment(E,F)
+  \tkzMarkSegments[mark=|, size=3pt](A,E E,B)
+  \tkzMarkSegments[mark=||, size=3pt](D,F F,C)
+  \tkzMarkSegment[mark=>>, size=3pt](A,D)
+  \tkzMarkSegment[mark=>>, size=3pt](E,F)
+  \tkzMarkSegment[mark=>>, size=3pt](B,C)
+  \tkzDrawPoints[size=0](A,B,C,D,E,F)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[left](E){$\mathrm{E}$}
+  \tkzLabelPoint[right](F){$\mathrm{F}$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+% Method 2 (skill.md canonical) · 경사 변 · bend=20, 단위 포함 라벨 font=\small
+% 대각선 O→C, 외측 오른쪽으로 호
+% D4 단위 표기 $5\,\mathrm{cm}$ (P5 채택)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/O, 4/3/C}
+  \tkzDrawSegment(O,C)
+  \tkzDrawPoints[size=0](O,C)
+  \tkzLabelPoint[below left](O){$\mathrm{O}$}
+  \tkzLabelPoint[above right](C){$\mathrm{C}$}
+  \draw[dashed] (O) to[bend right=20]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$5\,\mathrm{cm}$} (C);
+\end{tikzpicture}
+\end{document}

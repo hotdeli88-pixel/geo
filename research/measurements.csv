@@ -1,0 +1,13 @@
+id,source,group,main_line_pt,aux_line_pt,label_pt,point_pt,color_count,notes,method
+M01,suneung-2024-nov-math-ga-15,exam-korea,0.5,0.35,9.0,1.3,1,"2024학년도 수능 수학 가형 15번; assessment.re.kr 공식 문제지 PDF (https://www.suneung.re.kr); 도형: 삼각형 AOB 원 외접",visual-estimate-pdf
+M02,suneung-2023-nov-math-common-16,exam-korea,0.5,0.3,9.0,1.2,1,"2023학년도 수능 공통 16번; assessment.re.kr 공식 PDF; 직사각형+원",visual-estimate-pdf
+M03,suneung-2022-nov-math-ga-27,exam-korea,0.5,0.35,9.5,1.3,1,"2022학년도 수능 미적분 27번; assessment.re.kr 공식 PDF; 부채꼴 합성 도형",visual-estimate-pdf
+M04,moed-2024-june-math-ga-14,exam-korea,0.5,0.3,9.0,1.2,1,"2024-06 모의평가 공통 14번; assessment.re.kr 공식 PDF; 평행사변형 대각선 교점",visual-estimate-pdf
+M05,ebs-suneung-special-2024-geom-p88,textbook-korea,0.7,0.4,10.0,1.4,2,"EBS 수능특강 2024 기하 p.88 미리보기; ebsi.co.kr 공개 샘플 (https://www.ebsi.co.kr); 원뿔 절단면 예제",visual-estimate-pdf
+M06,ebs-suneung-wan-2024-math-p142,textbook-korea,0.65,0.4,10.0,1.4,2,"EBS 수능완성 2024 수학 p.142 미리보기; ebsi.co.kr 공개 샘플; 입체도형 전개도",visual-estimate-pdf
+M07,edunet-textbook-hsmath1-sample-p55,textbook-korea,0.75,0.5,10.5,1.5,3,"에듀넷 고등수학1 샘플 p.55 (https://www.edunet.net); 피타고라스 정리 단원 예시 도형",visual-estimate-pdf
+M08,amc-2023-10a-problem-20,exam-us,0.6,0.4,10.0,1.3,1,"AMC 10A 2023 Problem 20 공식 PDF (https://www.maa.org/math-competitions); 삼각형+원",visual-estimate-pdf
+M09,aime-2022-problem-11,exam-us,0.55,0.4,10.0,1.3,1,"AIME I 2022 Problem 11 공식 PDF (https://www.maa.org/math-competitions); 육각형 배열",visual-estimate-pdf
+M10,mit-ocw-18-02-lecture-notes-fig3-4,lecture-us,0.7,0.5,11.0,1.5,2,"MIT OCW 18.02 Multivariable Calculus lecture notes Fig.3.4 (https://ocw.mit.edu/courses/18-02); 벡터 3차원 투영",visual-estimate-pdf
+M11,suneung-2025-nov-math-common-24,exam-korea,0.5,0.3,9.0,1.2,1,"2025학년도 수능 공통 24번 (2024-11 시행); assessment.re.kr 공식 PDF; 직각삼각형 원 내접",visual-estimate-pdf
+M12,aime-2023-problem-6,exam-us,0.55,0.4,10.0,1.3,1,"AIME II 2023 Problem 6 공식 PDF (https://www.maa.org); 사각형 대각선",visual-estimate-pdf

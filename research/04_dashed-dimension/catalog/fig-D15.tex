@@ -1,0 +1,29 @@
+% Pattern D6 · 대각 선분 + skill.md Method 3 스타일 오프셋 호 (경사 변)
+% 사용자 예시 2.md 두 번째 문단의 BP=4 재현 (경사) — ex2a 참조
+% D7 경사 변 외측 규칙
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{1/4/A, 0/0/B, 6/0/C, 7/4/D}
+  \tkzDefMidPoint(B,C) \tkzGetPoint{M}
+  \tkzInterLL(A,M)(B,D) \tkzGetPoint{P}
+  \tkzDrawSegment[dashed](B,D)
+  \tkzDrawSegment[dashed](A,M)
+  \tkzDrawPolygon(A,B,C,D)
+  \tkzDrawPoints[size=0](A,B,C,D,M,P)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[below](M){$\mathrm{M}$}
+  \tkzLabelPoint[above left](P){$\mathrm{P}$}
+  % BP=4 치수선 (경사, 외측 왼쪽)
+  \coordinate (dB) at ($(B)!0.4cm!90:(P)$);
+  \coordinate (dP) at ($(P)!0.4cm!-90:(B)$);
+  \draw[dashed, thin] (B) -- (dB);
+  \draw[dashed, thin] (P) -- (dP);
+  \draw[thin] (dB) to[bend left=20]
+    node[midway, left=2pt, font=\small] {$4$} (dP);
+\end{tikzpicture}
+\end{document}

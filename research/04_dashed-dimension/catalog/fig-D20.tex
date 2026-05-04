@@ -1,0 +1,19 @@
+% Dotted pattern 변형 (매우 좁은 공간)
+% D1 §4: dashed 대신 dotted 사용 (짧은 extension 안정성)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/A, 2.5/0/B}
+  \tkzDrawSegment(A,B)
+  \tkzDrawPoints[size=0](A,B)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[above right](B){$\mathrm{B}$}
+  \coordinate (dA) at ($(A)!0.3cm!-90:(B)$);
+  \coordinate (dB) at ($(B)!0.3cm!90:(A)$);
+  \draw[dotted, thin] (A) -- (dA);
+  \draw[dotted, thin] (B) -- (dB);
+  \draw[thin] (dA) to[bend right=30]
+    node[midway, below=2pt, font=\footnotesize] {$2.5$} (dB);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+% Pattern D4 · 긴 라벨 강조 (Method 2의 tuned variant) · bend=40, font=\normalsize
+% 변이 짧아도 강조가 필요할 때 곡률 증가로 라벨 공간 확보
+% D2 §2 짧은 변 + 긴 라벨 전략
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/A, 3/0/B}
+  \tkzDrawSegment(A,B)
+  \tkzDrawPoints[size=0](A,B)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[above right](B){$\mathrm{B}$}
+  \draw[dashed] (A) to[bend right=40]
+    node[midway, fill=white, inner sep=2pt, font=\normalsize] {$\sqrt{2}$} (B);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,100 @@
+{
+  "tex": "C:\\Users\\sdm24\\OneDrive\\바탕 화면\\03_개발프로젝트\\tikz-skill\\test_figures\\overlap-bad-case.tex",
+  "pdf": "C:\\Users\\sdm24\\OneDrive\\바탕 화면\\03_개발프로젝트\\tikz-skill\\test_figures\\overlap-bad-case.pdf",
+  "png": "C:\\Users\\sdm24\\OneDrive\\바탕 화면\\03_개발프로젝트\\tikz-skill\\test_figures\\overlap-bad-case-overlap.png",
+  "page_pt": [
+    274.63,
+    188.954
+  ],
+  "dpi": 200,
+  "ring_px": 6,
+  "dark_threshold": 80,
+  "dim_threshold": 0.025,
+  "point_threshold": 0.2,
+  "labels_total": 4,
+  "dim_overlaps_count": 1,
+  "other_overlaps_count": 0,
+  "nears_count": 3,
+  "labels": [
+    {
+      "text": "A",
+      "type": "point",
+      "bbox_pt": [
+        133.51,
+        13.176956,
+        140.98195,
+        22.023744
+      ],
+      "bbox_px": [
+        371,
+        37,
+        392,
+        61
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0132,
+      "threshold": 0.2,
+      "severity": "near"
+    },
+    {
+      "text": "B",
+      "type": "point",
+      "bbox_pt": [
+        13.283,
+        168.756956,
+        20.33951,
+        177.603744
+      ],
+      "bbox_px": [
+        37,
+        469,
+        56,
+        493
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0167,
+      "threshold": 0.2,
+      "severity": "near"
+    },
+    {
+      "text": "8",
+      "type": "dim",
+      "bbox_pt": [
+        134.755,
+        161.638956,
+        139.7363,
+        170.485744
+      ],
+      "bbox_px": [
+        374,
+        449,
+        388,
+        474
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.0392,
+      "threshold": 0.025,
+      "severity": "overlap"
+    },
+    {
+      "text": "C",
+      "type": "point",
+      "bbox_pt": [
+        254.151,
+        168.756956,
+        261.34599,
+        177.603744
+      ],
+      "bbox_px": [
+        706,
+        469,
+        726,
+        493
+      ],
+      "ring_px": 6,
+      "ring_dark_ratio": 0.006,
+      "threshold": 0.2,
+      "severity": "near"
+    }
+  ]
+}

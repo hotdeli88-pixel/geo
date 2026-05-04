@@ -1,0 +1,18 @@
+% Method 1 · 내부 대각선 · fill=white 인라인 라벨
+% 사각형 대각선 AC, 내부 위치이므로 Method 2/3 불가
+% D6 §9 내부 선분 규칙
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 5/0/C, 5/3/D, 0/3/A}
+  \tkzDrawPolygon(A,B,C,D)
+  \tkzDrawSegment[dashed](A,C)
+  \tkzDrawPoints[size=0](A,B,C,D)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelSegment[midway, fill=white, inner sep=2pt, font=\small](A,C){$d$}
+\end{tikzpicture}
+\end{document}

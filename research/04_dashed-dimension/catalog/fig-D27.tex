@@ -1,0 +1,19 @@
+% 수능 스타일: 단위 생략, 숫자만 ($4$)
+% 변 라벨 $4$ (no \mathrm{cm}, no 단위 문자)
+% A1 수능 단위 생략 관례 + D4 최소형 라벨
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 4/0/C}
+  \tkzDefTriangle[two angles=60 and 60](B,C) \tkzGetPoint{A}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawPoints[size=0](A,B,C)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  % 수능 관례: 숫자만
+  \draw[dashed] (B) to[bend right=30]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$4$} (C);
+\end{tikzpicture}
+\end{document}

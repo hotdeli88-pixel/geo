@@ -1,0 +1,94 @@
+\documentclass[border=15pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.9, font=\small]
+  % === Cabinet projection: (x,y,z) -> (x + yx*y, yy*y + z) ===
+  \pgfmathsetmacro{\yx}{-0.4}
+  \pgfmathsetmacro{\yy}{0.55}
+  \pgfmathsetmacro{\zhalf}{sqrt(55)/2}  % = sqrt(55)/2 ~ 3.708
+
+  % === Setting (3D points projected to 2D) ===
+  % Right triangle ABC in plane z=0, with right angle at B.
+  % B=(0,0,0), C=(6,0,0), A=(0,8,0).  AB=8, BC=6, AC=10.
+  \coordinate (B) at (0, 0);
+  \coordinate (C) at (6, 0);
+  \coordinate (A) at ({\yx*8}, {\yy*8});
+
+  % Sphere S: diameter AC, center M_AC=(3,4,0), radius 5.
+  % Plane x=0 (contains AB, perpendicular to plane ABC) cuts the sphere
+  % into circle O with center (0,4,0) and radius 4 (so AB is its diameter).
+  \coordinate (O)  at ({\yx*4}, {\yy*4});
+
+  % P=(0, 11/2,  sqrt(55)/2),  Q=(0, 11/2, -sqrt(55)/2)
+  \coordinate (P) at ({\yx*5.5}, {\yy*5.5 + \zhalf});
+  \coordinate (Q) at ({\yx*5.5}, {\yy*5.5 - \zhalf});
+
+  % H = foot of perpendicular from P (and from Q) to line AC.
+  % H = (1.2, 6.4, 0)  -- same point for both P and Q (mirror symmetry).
+  \coordinate (H) at ({1.2 + \yx*6.4}, {\yy*6.4});
+
+  % === Drawing (back to front) ===
+
+  % Sphere S silhouette (filled).  Under the cabinet projection above,
+  % the projection direction is d=(0.4,1,-0.55), so the visible outline
+  % of the sphere is the great circle perpendicular to d, projected.
+  % That great circle passes through M_AC=(3,4,0) with radius 5, and its
+  % 2D projection works out to the parametric ellipse below.
+  \fill[gray!18]
+    plot[domain=0:360, samples=80, smooth cycle]
+    ({1.4 + 5.30*cos(\x) + 0.964*sin(\x)}, {2.2 - 5.71*sin(\x)});
+  \draw[gray!55, thin]
+    plot[domain=0:360, samples=80, smooth cycle]
+    ({1.4 + 5.30*cos(\x) + 0.964*sin(\x)}, {2.2 - 5.71*sin(\x)});
+
+  % Equator of sphere S in plane ABC (light dotted, contextual).
+  \draw[gray!60, dotted] plot[domain=0:360, samples=72, smooth cycle]
+    ({3 + 5*cos(\x) + \yx*(4 + 5*sin(\x))}, {\yy*(4 + 5*sin(\x))});
+
+  % Triangle ABC
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+  % Circle O in the perpendicular plane x=0:
+  % parametric (0, 4+4cos t, 4 sin t).
+  \draw[thick] plot[domain=0:360, samples=72, smooth cycle]
+    ({\yx*(4 + 4*cos(\x))}, {\yy*(4 + 4*cos(\x)) + 4*sin(\x)});
+
+  % Right-angle marker at B (drawn in the base plane)
+  \draw ({\yx*0.45}, {\yy*0.45})
+        -- ({0.45 + \yx*0.45}, {\yy*0.45})
+        -- (0.45, 0);
+
+  % Perpendiculars from P,Q to AC (both meet at H)
+  \draw[dashed] (P) -- (H);
+  \draw[dashed] (Q) -- (H);
+
+  % Segment PQ (the quantity asked for)
+  \draw[very thick] (P) -- (Q);
+
+  % === Points ===
+  \foreach \pt in {A, B, C, P, Q, O, H} {
+    \fill (\pt) circle (1.6pt);
+  }
+
+  % === Labels ===
+  \node[above left]  at (A) {$\mathrm{A}$};
+  \node[below left]  at (B) {$\mathrm{B}$};
+  \node[below right] at (C) {$\mathrm{C}$};
+  \node[above right] at (P) {$\mathrm{P}$};
+  \node[below right] at (Q) {$\mathrm{Q}$};
+  \node[left]        at (O) {$\mathrm{O}$};
+
+  % Length labels
+  \node[fill=white, inner sep=1.5pt]
+    at ($(A)!0.3!(B) + (-0.5, 0.1)$) {$8$};
+  \node[below=2pt, fill=white, inner sep=1pt]
+    at ($(B)!0.5!(C)$) {$6$};
+  \node[fill=white, inner sep=1.5pt]
+    at ($(P)!0.5!(H) + (0.35, 0.05)$) {$4$};
+  \node[fill=white, inner sep=1.5pt]
+    at ($(Q)!0.5!(H) + (0.35, -0.05)$) {$4$};
+
+\end{tikzpicture}
+\end{document}

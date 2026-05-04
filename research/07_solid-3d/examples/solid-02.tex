@@ -1,0 +1,57 @@
+% solid-02.tex — 원뿔 with height h and radius r annotations
+% Compile: pdflatex solid-02.tex
+\documentclass[border=15pt]{standalone}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+
+\tdplotsetmaincoords{75}{115}
+
+\begin{document}
+\begin{tikzpicture}[tdplot_main_coords, scale=2]
+
+  % 파라미터
+  \def\r{1.2}     % 밑면 반지름
+  \def\h{2.5}     % 높이
+  \def\yscale{0.35}  % 투영 타원의 y축 축소 비율 (sin(θ) 근사)
+
+  % 중심점과 꼭짓점
+  \coordinate (O) at (0,0,0);
+  \coordinate (V) at (0,0,\h);
+  \coordinate (P) at (\r,0,0);    % 오른쪽 원 둘레의 점
+  \coordinate (Q) at (-\r,0,0);   % 왼쪽 원 둘레의 점
+
+  % === 1. 밑면 타원 ===
+  % 뒷쪽 반 (숨은 부분)
+  \draw[thin, densely dashed]
+    (\r,0,0) arc [x radius=\r, y radius={\r*\yscale},
+                  start angle=0, end angle=180];
+  % 앞쪽 반 (보이는 부분)
+  \draw[thick]
+    (\r,0,0) arc [x radius=\r, y radius={\r*\yscale},
+                  start angle=0, end angle=-180];
+
+  % === 2. 원뿔 측면 (모선) ===
+  \draw[thick] (Q) -- (V);
+  \draw[thick] (P) -- (V);
+
+  % === 3. 중심축 (높이 h) ===
+  \draw[thin, densely dashed] (O) -- (V);
+
+  % === 4. 반지름 r ===
+  \draw[thin, densely dashed] (O) -- (P);
+
+  % === 5. 높이 라벨 h ===
+  \node[right, font=\small] at (0, 0, {\h/2}) {$h$};
+
+  % === 6. 반지름 라벨 r ===
+  \node[below, font=\small] at ({\r/2}, 0, 0) {$r$};
+
+  % === 7. 꼭짓점·중심 라벨 ===
+  \node[above, font=\small] at (V) {$\mathrm{V}$};
+  \node[below left, font=\small] at (O) {$\mathrm{O}$};
+
+  % === 8. 직각 마크 (축 ⊥ 반지름) ===
+  \draw[thin] (0.2,0,0) -- (0.2,0,0.2) -- (0,0,0.2);
+
+\end{tikzpicture}
+\end{document}

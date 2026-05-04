@@ -1,0 +1,22 @@
+% Single arrow dimension line (|-→ 한쪽 끝 화살표)
+% 한쪽만 고정(|), 반대쪽 화살표 표시 (방향성 강조)
+% D2 §3 arrow tip 변형 (|-Stealth)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/A, 5/0/B}
+  \tkzDrawSegment(A,B)
+  \tkzDrawPoints[size=0](A,B)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[above right](B){$\mathrm{B}$}
+  \coordinate (dA) at ($(A)!0.6cm!-90:(B)$);
+  \coordinate (dB) at ($(B)!0.6cm!90:(A)$);
+  \draw[dashed, thin] (A) -- (dA);
+  \draw[dashed, thin] (B) -- (dB);
+  % |-→ 한쪽 tick, 다른쪽 화살표
+  \draw[thin, {Bar[width=4pt]}-{Stealth[length=4pt]}] (dA) -- (dB)
+    node[midway, below=2pt, font=\small] {$5$};
+\end{tikzpicture}
+\end{document}

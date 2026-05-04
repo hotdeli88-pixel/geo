@@ -1,0 +1,21 @@
+% 각 라벨 + 각 마크 통합 (arc mark)
+% 사용자 예시 1.md 유사: ∠BAC=40°, 각 마크 표기
+% D5 §5 각 동치 마킹
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 6/0/C}
+  \tkzDefTriangle[two angles=70 and 70](B,C) \tkzGetPoint{A}
+  \tkzDrawPolygon(A,B,C)
+  \tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+  \tkzMarkAngle[size=1.2](B,A,C)
+  \tkzLabelAngle[pos=1.5](B,A,C){$40^\circ$}
+  \tkzMarkAngle[size=0.6, mark=s](A,B,C)
+  \tkzMarkAngle[size=0.6, mark=s](B,C,A)
+  \tkzDrawPoints[size=0](A,B,C)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+\end{tikzpicture}
+\end{document}

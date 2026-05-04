@@ -1,0 +1,26 @@
+% 사다리꼴 중간선(midline) 라벨
+% 평행 두 변의 중점을 연결한 중간선 m = (a+b)/2
+% D6 §4 사다리꼴 특수 치수 (midline)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 8/0/C, 6/4/D, 2/4/A}
+  \tkzDefMidPoint(A,B) \tkzGetPoint{M}
+  \tkzDefMidPoint(C,D) \tkzGetPoint{N}
+  \tkzDrawPolygon(A,B,C,D)
+  \tkzDrawSegment[dashed](M,N)
+  \tkzDrawPoints[size=0](A,B,C,D,M,N)
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[left](M){$\mathrm{M}$}
+  \tkzLabelPoint[right](N){$\mathrm{N}$}
+  % 중간선 라벨
+  \tkzLabelSegment[above, font=\small](M,N){$m$}
+  % 상하 변 라벨
+  \tkzLabelSegment[below, font=\small](B,C){$b$}
+  \tkzLabelSegment[above, font=\small](A,D){$a$}
+\end{tikzpicture}
+\end{document}

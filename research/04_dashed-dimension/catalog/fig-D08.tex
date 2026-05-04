@@ -1,0 +1,37 @@
+% Pattern D8 · 평행 스택 3단 (3 레이어 수평)
+% 0.5cm / 0.9cm / 1.3cm 간격 +0.4cm 단계
+% D7-direction-rules §5 확장 (3단계)
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/A, 2/0/B, 5/0/C, 9/0/D}
+  \tkzDrawSegment(A,D)
+  \tkzDrawPoints[size=0](A,B,C,D)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[above](B){$\mathrm{B}$}
+  \tkzLabelPoint[above](C){$\mathrm{C}$}
+  \tkzLabelPoint[above](D){$\mathrm{D}$}
+  % 1차: AB=2
+  \coordinate (d1A) at ($(A)!0.5cm!-90:(B)$);
+  \coordinate (d1B) at ($(B)!0.5cm!90:(A)$);
+  \draw[dashed, thin] (A) -- (d1A);
+  \draw[dashed, thin] (B) -- (d1B);
+  \draw[thin] (d1A) to[bend right=25]
+    node[midway, below=2pt, font=\footnotesize] {$2$} (d1B);
+  % 2차: AC=5
+  \coordinate (d2A) at ($(A)!0.9cm!-90:(C)$);
+  \coordinate (d2C) at ($(C)!0.9cm!90:(A)$);
+  \draw[dashed, thin] (A) -- (d2A);
+  \draw[dashed, thin] (C) -- (d2C);
+  \draw[thin] (d2A) to[bend right=15]
+    node[midway, below=2pt, font=\footnotesize] {$5$} (d2C);
+  % 3차: AD=9
+  \coordinate (d3A) at ($(A)!1.3cm!-90:(D)$);
+  \coordinate (d3D) at ($(D)!1.3cm!90:(A)$);
+  \draw[dashed, thin] (A) -- (d3A);
+  \draw[dashed, thin] (D) -- (d3D);
+  \draw[thin] (d3A) to[bend right=10]
+    node[midway, below=2pt, font=\footnotesize] {$9$} (d3D);
+\end{tikzpicture}
+\end{document}

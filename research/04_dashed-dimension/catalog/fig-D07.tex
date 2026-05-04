@@ -1,0 +1,29 @@
+% Pattern D7 · 평행 스택 2단 (수평 변, 단계적 누적)
+% 1차 0.4cm (BC=5), 2차 0.9cm (BP=8, 포함 구간)
+% D7-direction-rules §5 평행 스택 규칙
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 5/0/C, 8/0/P}
+  \tkzDrawSegment(B,P)
+  \tkzDrawPoints[size=0](B,C,P)
+  \tkzLabelPoint[above](B){$\mathrm{B}$}
+  \tkzLabelPoint[above](C){$\mathrm{C}$}
+  \tkzLabelPoint[above](P){$\mathrm{P}$}
+  % 1차: BC=5
+  \coordinate (d1B) at ($(B)!0.4cm!-90:(C)$);
+  \coordinate (d1C) at ($(C)!0.4cm!90:(B)$);
+  \draw[dashed, thin] (B) -- (d1B);
+  \draw[dashed, thin] (C) -- (d1C);
+  \draw[thin] (d1B) to[bend right=15]
+    node[midway, below=2pt, font=\footnotesize] {$5$} (d1C);
+  % 2차: BP=8 (바깥 레이어)
+  \coordinate (d2B) at ($(B)!0.9cm!-90:(P)$);
+  \coordinate (d2P) at ($(P)!0.9cm!90:(B)$);
+  \draw[dashed, thin] (B) -- (d2B);
+  \draw[dashed, thin] (P) -- (d2P);
+  \draw[thin] (d2B) to[bend right=12]
+    node[midway, below=2pt, font=\footnotesize] {$8$} (d2P);
+\end{tikzpicture}
+\end{document}

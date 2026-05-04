@@ -1,0 +1,96 @@
+% ==========================================================
+% preset-modern.tex — 현대 컬러풀 스타일 프리앰블
+% Target: 디지털 교재·웹 배포·IB·현대 교과서
+% 특징: 4-5색 · Pretendard·Inter · STIX 2 수학 · 굵은 선
+% Engine: XeLaTeX / LuaLaTeX
+% ==========================================================
+\documentclass[border=20pt,11pt]{standalone}
+
+% ---------- 폰트 (모던) ----------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Inter}[Ligatures=TeX]             % 모던 산세리프
+\setCJKmainfont{Pretendard}                    % 한글 모던
+\setCJKsansfont{Pretendard}
+
+% ---------- 수학 (STIX 2) ----------
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
+
+% ---------- 도형 ----------
+\usepackage{tkz-euclide}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.markings,patterns,shadings}
+
+% ---------- 모던 팔레트 (IB/현대 교재) ----------
+\definecolor{modBlue}{HTML}{2563EB}            % 주 색
+\definecolor{modOrange}{HTML}{F97316}           % 강조
+\definecolor{modGreen}{HTML}{16A34A}            % 보조
+\definecolor{modPurple}{HTML}{9333EA}           % 추가
+\definecolor{modGray}{HTML}{64748B}             % 회색 (보조선)
+
+% ---------- 모던 스타일 기본값 ----------
+% 주 도형: 0.8pt / 점 2.0pt / 라벨 \normalsize (10pt→11pt 기본)
+\tkzSetUpPoint[size=2.0,color=modBlue,fill=modBlue]
+\tkzSetUpLine[line width=0.8pt,color=black]
+\tkzSetUpArc[line width=0.8pt,color=modBlue]
+\tkzSetUpLabel[font=\normalsize]
+
+% 보조선 (dashed, 0.6pt, 회색)
+\tikzset{aux/.style={line width=0.6pt,dashed,dash pattern=on 4pt off 2pt,color=modGray}}
+\tikzset{highlight/.style={line width=1.2pt,color=modOrange}}
+\tikzset{highlight2/.style={line width=1.2pt,color=modGreen}}
+
+% 각도 채움 (진한 opacity)
+\newcommand{\modfill}[4][modBlue]{%
+  \tkzFillAngle[fill=#1!25,opacity=0.4,size=0.8](#2,#3,#4)%
+}
+
+% 그림자·글로우 효과 (선택)
+\tikzset{glow/.style={double=white,double distance=2pt,line width=1.5pt}}
+
+% ---------- 라벨 매크로 (기본 upright, skill.md 일치) ----------
+% [#1]=옵션, (#2)=점 좌표명, {#3}=라벨
+\newcommand{\ptlab}[3][]{\tkzLabelPoint[#1](#2){$\mathrm{#3}$}}
+% 옵션 "exam-italic" (italic 원할 때):
+% \renewcommand{\ptlab}[3][]{\tkzLabelPoint[#1](#2){$#3$}}
+\newcommand{\angdeg}[1]{#1^\circ}                % LaTeX \deg와 충돌 방지
+\newcommand{\unitcm}[1]{#1\,\mathrm{cm}}         % \,\mathrm{cm} 통일
+
+\begin{document}
+
+\begin{tikzpicture}[scale=1.1]
+  % === 점 정의 ===
+  \tkzDefPoints{0/0/A, 6/0/B, 3/5/C}           % 삼각형
+
+  % === 주 도형 (흑색 0.8pt) ===
+  \tkzDrawPolygon[line width=0.8pt](A,B,C)
+
+  % === 특수점 (중심 계산 예) ===
+  \tkzDefTriangleCenter[centroid](A,B,C) \tkzGetPoint{G}
+  \tkzDefTriangleCenter[circum](A,B,C) \tkzGetPoint{O}
+  \tkzDefCircle[circum](A,B,C) \tkzGetPoints{O}{r}
+
+  % === 외접원 (강조색) ===
+  \tkzDrawCircle[color=modPurple,line width=0.7pt,dashed](O,r)
+
+  % === 보조선 ===
+  \tkzDefMidPoint(B,C) \tkzGetPoint{Ma}
+  \tkzDrawSegment[aux](A,Ma)
+
+  % === 각도 채움 ===
+  \modfill[modOrange]{B}{A}{C}
+  \tkzLabelAngle[pos=1.0](B,A,C){$\alpha$}
+
+  % === 점 및 라벨 ===
+  \tkzDrawPoints[size=2.0,color=modBlue,fill=modBlue](A,B,C)
+  \tkzDrawPoints[size=1.8,color=modOrange,fill=modOrange](G,O)
+  \tkzLabelPoint[above](C){$\mathrm{C}$}
+  \tkzLabelPoint[below left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below right](B){$\mathrm{B}$}
+  \tkzLabelPoint[above right,color=modOrange](G){$\mathrm{G}$}
+  \tkzLabelPoint[right,color=modOrange](O){$\mathrm{O}$}
+\end{tikzpicture}
+
+\end{document}

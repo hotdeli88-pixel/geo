@@ -1,0 +1,33 @@
+% § F 마크-점 충돌 회피 테스트 (FIXED: § F.3 lookup 적용)
+% G 중점이 obstacle 이므로:
+%  - 등변 마크 pos=0.3 (G 왼쪽)
+%  - 평행 화살표 pos=0.7 (G 오른쪽) — decorations.markings 로 그림 (mark=> 는 무효)
+\documentclass[border=10pt]{standalone}
+\usepackage{tkz-euclide}
+\usetikzlibrary{decorations.markings}
+\tikzset{parmark/.style 2 args={postaction=decorate,
+  decoration={markings, mark=at position #1 with {\arrow{#2}}}}}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 10/0/C, 3/4/A, 8/4/D}
+  \tkzDefMidPoint(A,B) \tkzGetPoint{E}
+  \tkzDefMidPoint(D,C) \tkzGetPoint{F}
+  \tkzDefMidPoint(E,F) \tkzGetPoint{G}
+  \tkzDrawPolygon[thick](A,B,C,D)
+  \tkzDrawSegment(E,F)
+  % § F.3 lookup: EF (중점 G) → 등변 pos=0.3, 평행 pos=0.7
+  \tkzMarkSegment[pos=0.3, mark=|, size=3pt](E,F)
+  \draw[thick, parmark={0.7}{>}] (E) -- (F);
+  % AD, BC 같은 평행 그룹
+  \draw[thick, parmark={0.5}{>}] (A) -- (D);
+  \draw[thick, parmark={0.5}{>}] (B) -- (C);
+  \tkzDrawPoints[size=0](A,B,C,D,E,F,G)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above](D){$\mathrm{D}$}
+  \tkzLabelPoint[left](E){$\mathrm{E}$}
+  \tkzLabelPoint[right](F){$\mathrm{F}$}
+  \tkzLabelPoint[above](G){$\mathrm{G}$}
+\end{tikzpicture}
+\end{document}

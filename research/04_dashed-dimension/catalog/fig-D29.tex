@@ -1,0 +1,24 @@
+% 밀집 충돌 회피 (fill=white + 추가 offset으로 보조선 가림)
+% 내부 보조선이 많은 경우 라벨이 선 위에 올라오도록 fill=white padding 확대
+% D5 §7 충돌 회피 패턴
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 6/0/C, 3/4/A}
+  \tkzDefMidPoint(B,C) \tkzGetPoint{M}
+  \tkzDefMidPoint(A,B) \tkzGetPoint{N}
+  \tkzDefMidPoint(A,C) \tkzGetPoint{P}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegments[dashed](A,M N,P N,C P,B)
+  \tkzDrawPoints[size=0](A,B,C,M,N,P)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[below](M){$\mathrm{M}$}
+  \tkzLabelPoint[left](N){$\mathrm{N}$}
+  \tkzLabelPoint[right](P){$\mathrm{P}$}
+  % AM 중앙부에 밀집 교차 존재 → fill=white inner sep 확대로 겹침 해소
+  \node[fill=white, inner sep=4pt, font=\footnotesize] at ($(A)!0.55!(M)$) {$h$};
+\end{tikzpicture}
+\end{document}

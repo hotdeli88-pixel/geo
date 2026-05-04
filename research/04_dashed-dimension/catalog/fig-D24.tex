@@ -1,0 +1,22 @@
+% Pattern D10 (variant) · 부채꼴 바깥쪽 호 길이 점선 표시
+% 내부 호는 실선, 외부 1.3배 반지름에 동일 각도 점선 호
+% D6 §1 호 길이 라벨의 외부 호 패턴
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoint(0,0){O}
+  \tkzDefPoint(3,0){A}
+  \tkzDefPointBy[rotation=center O angle 60](A) \tkzGetPoint{B}
+  \tkzDrawSegments(O,A O,B)
+  \tkzDrawArc(O,A)(B)
+  \tkzDrawPoints[size=0](O,A,B)
+  \tkzLabelPoint[below left](O){$\mathrm{O}$}
+  \tkzLabelPoint[right](A){$\mathrm{A}$}
+  \tkzLabelPoint[above](B){$\mathrm{B}$}
+  % 외부 점선 호 (반지름 1.3배, 동일 각도 0~60)
+  \draw[dashed, thin] (O) ++(0:3.9cm) arc[start angle=0, end angle=60, radius=3.9cm];
+  % 호 길이 라벨 (외부 호 중앙, 방사상)
+  \node at ($(O) + (30:4.3cm)$) [font=\small] {$\ell$};
+\end{tikzpicture}
+\end{document}

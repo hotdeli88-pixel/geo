@@ -1,0 +1,45 @@
+% ex2c · 2.md 세 번째 문단(사다리꼴) 개선판
+% 사다리꼴 ABCD: AD∥EF∥BC, E는 AB 중점(AE=EB), F는 CD 중점(DF=FC)
+% AD=15 cm, BC=21 cm → EF = (15+21)/2 = 18 cm (중점연결/사다리꼴 평균선 정리)
+% AXIS D 적용: Pattern D4 (Method 2 변형) — 두 수평변 AD 위, BC 아래, 동치 마크 2계층
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의 (위: AD=15, 아래: BC=21, 높이 4) ===
+  % B(좌하), C(우하), A(좌상), D(우상), 중선 E,F
+  \tkzDefPoints{0/0/B, 10.5/0/C, 3/4/A, 8/4/D}
+  \tkzDefMidPoint(A,B) \tkzGetPoint{E}
+  \tkzDefMidPoint(D,C) \tkzGetPoint{F}
+
+  % === 주 도형 ===
+  \tkzDrawPolygon(A,B,C,D)
+  \tkzDrawSegment(E,F)
+
+  % === 동치 마크 (중점 표시) ===
+  \tkzMarkSegments[mark=|, size=3pt](A,E E,B)
+  \tkzMarkSegments[mark=||, size=3pt](D,F F,C)
+
+  % === 길이 치수선 — Pattern D4 (점선 호 + fill=white) ===
+  % AD 위쪽 (수평변 윗쪽 외측): C=A, end=D, bend left=20, font=\small
+  \draw[dashed, thin] (A) to[bend left=20]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$15\,\mathrm{cm}$} (D);
+  % BC 아래쪽 (수평변 아래쪽 외측): start=B, end=C, bend right=15
+  \draw[dashed, thin] (B) to[bend right=15]
+    node[midway, fill=white, inner sep=2pt, font=\small] {$21\,\mathrm{cm}$} (C);
+
+  % === 미지수 EF (내부 평행선, Method 1) ===
+  \tkzLabelSegment[midway, fill=white, inner sep=2pt, font=\small](E,F){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E,F)
+
+  % === 라벨 ===
+  \tkzLabelPoint[above left](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[above right](D){$\mathrm{D}$}
+  \tkzLabelPoint[left](E){$\mathrm{E}$}
+  \tkzLabelPoint[right](F){$\mathrm{F}$}
+\end{tikzpicture}
+\end{document}

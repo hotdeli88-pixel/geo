@@ -1,0 +1,34 @@
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의 ===
+  \tkzDefPoints{0/0/B, 5/0/C}
+  \tkzDefTriangle[two angles=54 and 54](B,C) \tkzGetPoint{A}
+  \tkzDefMidPoint(B,C) \tkzGetPoint{D}
+
+  % === 보조선 ===
+  \tkzDrawSegment[dashed](A,D)
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C)
+
+  % === 마킹 ===
+  \tkzMarkSegments[mark=|](A,B A,C)
+  \tkzMarkSegments[mark=||](B,D D,C)
+  \tkzMarkAngle[size=0.8](C,B,A)
+  \tkzLabelAngle[pos=1.2](C,B,A){$54^\circ$}
+  \tkzMarkAngle[size=0.8](D,A,C)
+  \tkzLabelAngle[pos=1.2](D,A,C){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D)
+
+  % === 라벨 ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[below](D){$\mathrm{D}$}
+\end{tikzpicture}
+\end{document}

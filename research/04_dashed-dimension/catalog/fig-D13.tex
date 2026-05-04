@@ -1,0 +1,24 @@
+% 동치 마크 3계층 (|, ||, |||) · size=3pt 고정
+% 사용자 예시 3.md 유사 3중 이등변 구조
+% D5 §10 3계층 동치 예
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoints{0/0/B, 6/0/C}
+  \tkzDefTriangle[two angles=80 and 80](B,C) \tkzGetPoint{A}
+  \tkzInterLC[near](A,B)(B,C) \tkzGetPoints{D}{D'}
+  \tkzInterLC[near](A,C)(C,D) \tkzGetPoints{E}{E'}
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegments(C,D D,E)
+  \tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+  \tkzMarkSegments[mark=||, size=3pt](B,C B,D)
+  \tkzMarkSegments[mark=|||, size=3pt](C,D C,E)
+  \tkzDrawPoints[size=0](A,B,C,D,E)
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[left](D){$\mathrm{D}$}
+  \tkzLabelPoint[right](E){$\mathrm{E}$}
+\end{tikzpicture}
+\end{document}

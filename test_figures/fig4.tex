@@ -1,0 +1,39 @@
+\documentclass{standalone}
+\usepackage{tkz-euclide}
+
+\begin{document}
+\begin{tikzpicture}
+  % === 점 정의 ===
+  \tkzDefPoints{0/0/B, 5/0/C}
+  \tkzDefTriangle[two angles=80 and 80](B,C) \tkzGetPoint{A}
+
+  % === 계산 ===
+  % D: AB 위의 점, BD = BC (원(B,C) ∩ 직선(AB))
+  \tkzInterLC[near](A,B)(B,C) \tkzGetPoints{D}{D'}
+  % E: AC 위의 점, CE = CD (원(C,D) ∩ 직선(AC))
+  \tkzInterLC[near](A,C)(C,D) \tkzGetPoints{E}{E'}
+
+  % === 주요 도형 ===
+  \tkzDrawPolygon(A,B,C)
+  \tkzDrawSegments(C,D D,E)
+
+  % === 마킹 ===
+  \tkzMarkSegments[mark=|](A,B A,C)
+  \tkzMarkSegments[mark=||](B,C B,D)
+  \tkzMarkSegments[mark=|||](C,D C,E)
+  \tkzMarkAngle[size=1.5](B,A,C)
+  \tkzLabelAngle[pos=2.0](B,A,C){$20^\circ$}
+  \tkzMarkAngle[size=0.8](D,E,C)
+  \tkzLabelAngle[pos=1.2](D,E,C){$x$}
+
+  % === 점 ===
+  \tkzDrawPoints[size=0](A,B,C,D,E)
+
+  % === 라벨 ===
+  \tkzLabelPoint[above](A){$\mathrm{A}$}
+  \tkzLabelPoint[below left](B){$\mathrm{B}$}
+  \tkzLabelPoint[below right](C){$\mathrm{C}$}
+  \tkzLabelPoint[left](D){$\mathrm{D}$}
+  \tkzLabelPoint[right](E){$\mathrm{E}$}
+\end{tikzpicture}
+\end{document}
